@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralStocks Pro - AI-Powered Trading Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#218085">
+</head>
+<body>
+    <!-- Breaking News Alert -->
+    <div id="breaking-news-alert" class="breaking-news-alert hidden">
+        <div class="breaking-content">
+            <span class="breaking-label">🚨 BREAKING</span>
+            <span class="breaking-text"></span>
+            <button class="breaking-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- Landing/Login Page -->
+    <div id="landing-page" class="landing-page">
+        <div class="landing-container">
+            <div class="logo-section">
+                <div class="neural-logo-pro">
+                    <div class="brain-chart-combo-pro">
+                        <div class="brain-network-pro">
+                            <div class="brain-core-pro"></div>
+                            <div class="neural-connections-pro">
+                                <div class="connection-pro"></div>
+                                <div class="connection-pro"></div>
+                                <div class="connection-pro"></div>
+                                <div class="connection-pro"></div>
+                                <div class="connection-pro"></div>
+                                <div class="connection-pro"></div>
+                            </div>
+                            <div class="neural-pulse"></div>
+                        </div>
+                        <div class="stock-visualization">
+                            <div class="stock-bars-pro">
+                                <div class="bar-pro bar1"></div>
+                                <div class="bar-pro bar2"></div>
+                                <div class="bar-pro bar3"></div>
+                                <div class="bar-pro bar4"></div>
+                                <div class="bar-pro bar5"></div>
+                            </div>
+                            <div class="trend-line"></div>
+                        </div>
+                        <div class="ai-indicator">AI</div>
+                    </div>
+                    <h1 class="logo-text-pro">NeuralStocks</h1>
+                    <span class="pro-badge">PRO</span>
+                </div>
+                <p class="tagline-pro">Enterprise-Grade AI Trading Intelligence</p>
+                <div class="trust-indicators">
+                    <span class="trust-item">🔒 Bank-Grade Security</span>
+                    <span class="trust-item">📊 Real-Time Analytics</span>
+                    <span class="trust-item">🎯 95% Accuracy</span>
+                </div>
+            </div>
+
+            <div class="login-section-pro">
+                <div class="glass-card login-card-pro">
+                    <div class="login-header">
+                        <h2>Professional Access</h2>
+                        <p class="login-subtitle-pro">Enter your premium trading dashboard</p>
+                    </div>
+                    
+                    <form id="login-form" class="login-form-pro">
+                        <div class="form-group">
+                            <label for="username" class="form-label">Username / Email</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="username" class="form-control-pro" placeholder="Enter your credentials" required>
+                                <div class="input-icon">👤</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="password" class="form-control-pro" placeholder="Enter your password" required>
+                                <div class="input-icon">🔐</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-pro btn-pro--primary">
+                            <span class="btn-text">Access Dashboard</span>
+                            <div class="btn-loader hidden">
+                                <div class="spinner"></div>
+                            </div>
+                        </button>
+                        <div class="security-note">
+                            🛡️ Protected by 256-bit encryption
+                        </div>
+                    </form>
+                </div>
+
+                <div class="features-showcase">
+                    <div class="feature-card-pro">
+                        <div class="feature-icon-pro">🧠</div>
+                        <h3>Advanced AI Models</h3>
+                        <p>LSTM, Random Forest & Neural Networks</p>
+                        <div class="feature-metric">95% Accuracy</div>
+                    </div>
+                    <div class="feature-card-pro">
+                        <div class="feature-icon-pro">⚡</div>
+                        <h3>Real-Time Processing</h3>
+                        <p>Live market data & instant predictions</p>
+                        <div class="feature-metric">Sub-second</div>
+                    </div>
+                    <div class="feature-card-pro">
+                        <div class="feature-icon-pro">📈</div>
+                        <h3>Professional Tools</h3>
+                        <p>Advanced charts & trading signals</p>
+                        <div class="feature-metric">Enterprise</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Dashboard -->
+    <div id="dashboard" class="dashboard-pro hidden">
+        <!-- Live News Ticker -->
+        <div class="news-ticker-container">
+            <div class="ticker-label">📰 LIVE NEWS</div>
+            <div class="news-ticker">
+                <div class="ticker-content" id="ticker-content"></div>
+            </div>
+            <div class="market-status" id="market-status">
+                <span class="status-dot"></span>
+                <span class="status-text">MARKET CLOSED</span>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="mini-neural-logo-pro">
+                            <div class="mini-brain-pro"></div>
+                            <div class="mini-ai-indicator">AI</div>
+                        </div>
+                        <span class="sidebar-title">NeuralStocks</span>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebar-toggle">‹</button>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="overview">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Overview</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="predictions">
+                        <span class="nav-icon">🧠</span>
+                        <span class="nav-label">AI Predictions</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="watchlist">
+                        <span class="nav-icon">⭐</span>
+                        <span class="nav-label">Watchlist</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="analytics">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-label">Analytics</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="news">
+                        <span class="nav-icon">📰</span>
+                        <span class="nav-label">News Hub</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="alerts">
+                        <span class="nav-icon">🔔</span>
+                        <span class="nav-label">Alerts</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <div class="user-name">Pro Trader</div>
+                            <div class="user-status">Premium Active</div>
+                        </div>
+                    </div>
+                    <button class="btn-pro btn-pro--outline btn-pro--sm" id="logout-btn">
+                        Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Top Header -->
+                <header class="content-header">
+                    <div class="header-left">
+                        <h1 class="page-title" id="page-title">Market Overview</h1>
+                        <div class="breadcrumb">
+                            <span>Dashboard</span>
+                            <span>›</span>
+                            <span id="current-section">Overview</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="quick-search">
+                            <input type="text" id="global-search" class="search-input" placeholder="Search stocks, news...">
+                            <button class="search-btn">🔍</button>
+                        </div>
+                        <div class="header-actions">
+                            <button class="action-btn" id="notifications-btn" title="Notifications">
+                                🔔
+                                <span class="notification-badge">3</span>
+                            </button>
+                            <button class="action-btn" id="settings-btn" title="Settings">⚙️</button>
+                            <button class="action-btn" id="refresh-btn" title="Refresh Data">🔄</button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Widgets -->
+                <div class="dashboard-grid">
+                    <!-- Market Overview Section -->
+                    <section class="widget widget--full" id="overview-section">
+                        <div class="widget-header">
+                            <h2>Market Pulse</h2>
+                            <div class="widget-actions">
+                                <select class="widget-filter" id="market-filter">
+                                    <option value="all">All Markets</option>
+                                    <option value="nse">NSE</option>
+                                    <option value="bse">BSE</option>
+                                </select>
+                                <button class="widget-expand" title="Expand">⛶</button>
+                            </div>
+                        </div>
+                        
+                        <div class="indices-dashboard">
+                            <div class="index-card-pro" data-index="nifty">
+                                <div class="index-header-pro">
+                                    <div class="index-info">
+                                        <h3>Nifty 50</h3>
+                                        <span class="index-exchange-pro">NSE</span>
+                                    </div>
+                                    <div class="index-chart-mini">
+                                        <canvas id="nifty-mini-chart" width="60" height="30"></canvas>
+                                    </div>
+                                </div>
+                                <div class="index-value-pro" id="nifty-value">₹24,876.85</div>
+                                <div class="index-change-pro negative" id="nifty-change">
+                                    <span class="change-arrow">↓</span>
+                                    <span class="change-value">-₹156.75</span>
+                                    <span class="change-percent">(-0.63%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span>High: ₹25,045.30</span>
+                                    <span>Vol: 2.45B</span>
+                                </div>
+                            </div>
+
+                            <div class="index-card-pro" data-index="sensex">
+                                <div class="index-header-pro">
+                                    <div class="index-info">
+                                        <h3>Sensex</h3>
+                                        <span class="index-exchange-pro">BSE</span>
+                                    </div>
+                                    <div class="index-chart-mini">
+                                        <canvas id="sensex-mini-chart" width="60" height="30"></canvas>
+                                    </div>
+                                </div>
+                                <div class="index-value-pro" id="sensex-value">₹81,748.57</div>
+                                <div class="index-change-pro negative" id="sensex-change">
+                                    <span class="change-arrow">↓</span>
+                                    <span class="change-value">-₹581.79</span>
+                                    <span class="change-percent">(-0.71%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span>High: ₹82,456.20</span>
+                                    <span>Vol: 1.87B</span>
+                                </div>
+                            </div>
+
+                            <div class="index-card-pro" data-index="banknifty">
+                                <div class="index-header-pro">
+                                    <div class="index-info">
+                                        <h3>Bank Nifty</h3>
+                                        <span class="index-exchange-pro">NSE</span>
+                                    </div>
+                                    <div class="index-chart-mini">
+                                        <canvas id="banknifty-mini-chart" width="60" height="30"></canvas>
+                                    </div>
+                                </div>
+                                <div class="index-value-pro" id="banknifty-value">₹55,149.40</div>
+                                <div class="index-change-pro negative" id="banknifty-change">
+                                    <span class="change-arrow">↓</span>
+                                    <span class="change-value">-₹598.60</span>
+                                    <span class="change-percent">(-1.07%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span>High: ₹55,890.25</span>
+                                    <span>Vol: 875M</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stock Performance Section -->
+                    <section class="widget widget--half">
+                        <div class="widget-header">
+                            <h3>🟢 Top Gainers</h3>
+                            <div class="widget-filter-tabs">
+                                <button class="filter-tab active" data-filter="today">Today</button>
+                                <button class="filter-tab" data-filter="week">Week</button>
+                            </div>
+                        </div>
+                        <div class="stock-performance-list" id="top-gainers-pro"></div>
+                    </section>
+
+                    <section class="widget widget--half">
+                        <div class="widget-header">
+                            <h3>🔴 Top Losers</h3>
+                            <div class="widget-filter-tabs">
+                                <button class="filter-tab active" data-filter="today">Today</button>
+                                <button class="filter-tab" data-filter="week">Week</button>
+                            </div>
+                        </div>
+                        <div class="stock-performance-list" id="top-losers-pro"></div>
+                    </section>
+
+                    <!-- AI Prediction Engine -->
+                    <section class="widget widget--full" id="prediction-section">
+                        <div class="widget-header">
+                            <h3>🧠 AI Prediction Engine</h3>
+                            <div class="prediction-status">
+                                <span class="status-indicator online"></span>
+                                <span>Neural Networks Active</span>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-interface">
+                            <div class="prediction-search-pro">
+                                <div class="search-wrapper-pro">
+                                    <input type="text" id="stock-search-pro" class="search-input-pro" 
+                                           placeholder="Enter stock symbol (e.g., RELIANCE, TCS, INFY...)">
+                                    <div class="search-suggestions" id="search-suggestions"></div>
+                                </div>
+                                
+                                <div class="prediction-settings">
+                                    <select class="model-selector" id="model-selector">
+                                        <option value="lstm">LSTM Neural Network</option>
+                                        <option value="random-forest">Random Forest</option>
+                                        <option value="ensemble">Ensemble Model</option>
+                                        <option value="transformer">Transformer AI</option>
+                                    </select>
+                                    <select class="timeframe-selector" id="timeframe-selector">
+                                        <option value="1d">1 Day</option>
+                                        <option value="1w">1 Week</option>
+                                        <option value="1m" selected>1 Month</option>
+                                        <option value="3m">3 Months</option>
+                                    </select>
+                                </div>
+                                
+                                <button class="btn-pro btn-pro--primary" id="predict-btn-pro">
+                                    <span class="btn-text">Generate AI Prediction</span>
+                                    <div class="btn-loader hidden">
+                                        <div class="spinner"></div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <div id="prediction-result-pro" class="prediction-result-pro hidden">
+                                <!-- AI Prediction results -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Trending & Market Heat -->
+                    <section class="widget widget--half">
+                        <div class="widget-header">
+                            <h3>🔥 Market Heat</h3>
+                            <div class="heat-legend">
+                                <span class="heat-item hot">Hot</span>
+                                <span class="heat-item warm">Warm</span>
+                                <span class="heat-item cool">Cool</span>
+                            </div>
+                        </div>
+                        <div class="trending-stocks-grid" id="trending-stocks-pro"></div>
+                    </section>
+
+                    <!-- News Hub -->
+                    <section class="widget widget--half" id="news-hub-widget">
+                        <div class="widget-header">
+                            <h3>📰 News Hub</h3>
+                            <div class="news-filters">
+                                <select class="news-category-filter" id="news-category-filter">
+                                    <option value="all">All Categories</option>
+                                    <option value="Market News">Market</option>
+                                    <option value="IPO">IPO</option>
+                                    <option value="Policy">Policy</option>
+                                    <option value="Earnings">Earnings</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="news-feed" id="news-feed-pro"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="neural-loader">
+                <div class="loader-brain"></div>
+                <div class="loader-connections"></div>
+            </div>
+            <h3>Initializing Neural Networks...</h3>
+            <p>Loading real-time market data</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
